@@ -1,0 +1,226 @@
+/* index.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap");
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", sans-serif; /* Override for headings */
+}
+
+
+button {
+  cursor: pointer !important;
+  font-weight: 600;
+  /* border: none;
+  outline: none; */
+}
+
+/* button-animate.css */
+.btn-animated {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-animated::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.4s;
+}
+
+.btn-animated:hover::before {
+  left: 100%;
+}
+
+.btn-animated:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-animated:active {
+  transform: scale(0.98);
+}
+
+/* buttons style css 3 types of css  */
+/* 
+<button className="px-6 py-3 rounded-xl bg-indigo-600 text-white btn-glow">
+  Glow Button
+</button>
+
+<button className="px-6 py-3 rounded-xl bg-emerald-600 text-white btn-sweep">
+  Sweep Button
+</button>
+
+<button className="px-6 py-3 rounded-xl bg-pink-600 text-white btn-shine">
+  Shine Button
+</button> */
+
+/* 1) Glow Animation */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.6),
+      0 0 48px rgba(99, 102, 241, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
+.btn-glow:hover {
+  animation: glow 1.2s ease-in-out infinite;
+}
+
+/* 2) Sweep Fill Animation */
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.9),
+    rgba(16, 185, 129, 0.75)
+  );
+  transform: translateX(-100%);
+  z-index: -1;
+}
+.btn-sweep:hover::before {
+  animation: sweep 300ms ease-out forwards;
+}
+
+/* 3) Shine Animation */
+@keyframes shine {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0)
+  );
+  filter: blur(6px);
+  transform: translateX(-150%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: shine 700ms ease-out forwards;
+}
+
+footeranimations : @keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.animate-gradient {
+  animation: gradient-shift 18s ease-in-out infinite;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.rotateDown {
+  -webkit-animation-name: rotateDown;
+  animation-name: rotateDown;
+}
+@-webkit-keyframes rotateDown {
+  0% {
+    opacity: 1;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    -webkit-transform: perspective(800px) rotateX(0deg) translateZ(0px);
+    transform: perspective(800px) rotateX(0deg) translateZ(0px);
+  }
+
+  100% {
+    opacity: 0;
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    -webkit-transform: perspective(800px) rotateX(-180deg) translateZ(300px);
+    transform: perspective(800px) rotateX(-180deg) translateZ(300px);
+  }
+}
+@keyframes rotateDown {
+  0% {
+    opacity: 1;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    -webkit-transform: perspective(800px) rotateX(0deg) translateZ(0px);
+    transform: perspective(800px) rotateX(0deg) translateZ(0px);
+  }
+
+  100% {
+    opacity: 0;
+    -webkit-transform-origin: 50% 100%;
+    transform-origin: 50% 100%;
+    -webkit-transform: perspective(800px) rotateX(-180deg) translateZ(300px);
+    transform: perspective(800px) rotateX(-180deg) translateZ(300px);
+  }
+}
+
