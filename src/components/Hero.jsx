@@ -20,6 +20,26 @@ export default function Hero() {
   const descRef = useRef(null);
   const floatingElementsRef = useRef([]);
 
+  // Enable smooth scrolling globally
+  useEffect(() => {
+    // Add smooth scroll behavior to the entire document
+    document.documentElement.style.scrollBehavior = "smooth";
+    
+    // Force smooth scrolling for all browsers
+    const originalScrollTo = window.scrollTo;
+    window.scrollTo = function(options) {
+      if (typeof options === 'object' && (options.behavior === 'smooth' || options.behavior === undefined)) {
+        options.behavior = 'smooth';
+      }
+      return originalScrollTo.call(this, options);
+    };
+
+    return () => {
+      document.documentElement.style.scrollBehavior = "";
+      window.scrollTo = originalScrollTo;
+    };
+  }, []);
+
   const features = useMemo(
     () => [
       {
@@ -93,6 +113,7 @@ export default function Hero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Optimize animations for performance
       gsap.to(bgRef.current, {
         backgroundPosition: "60% 40%",
         duration: 24,
@@ -122,8 +143,10 @@ export default function Hero() {
         ease: "sine.inOut",
       });
 
+      // Optimize floating elements with will-change
       floatingElementsRef.current.forEach((el, index) => {
         if (el) {
+          el.style.willChange = "transform, opacity";
           gsap.to(el, {
             y: -20,
             x: index % 2 === 0 ? 10 : -10,
@@ -145,6 +168,22 @@ export default function Hero() {
         yoyo: true,
         stagger: 0.5,
         ease: "sine.inOut"
+      });
+
+      // Add smooth scroll trigger for the entire section
+      gsap.to(heroRef.current, {
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+          onUpdate: (self) => {
+            // Subtle parallax effect for background
+            if (bgRef.current) {
+              bgRef.current.style.transform = `translateY(${self.progress * 20}px)`;
+            }
+          }
+        }
       });
 
     }, heroRef);
@@ -195,47 +234,63 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-indigo-50"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-indigo-50 smooth-scroll"
+      style={{ 
+        willChange: 'transform',
+        backfaceVisibility: 'hidden'
+      }}
     >
       <div
         ref={bgRef}
-        className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-blue-50 bg-[size:400%_400%]"
+        className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-blue-50 bg-[size:400%_400%] transition-transform duration-100"
         aria-hidden="true"
+        style={{ 
+          willChange: 'transform, background-position',
+          backfaceVisibility: 'hidden'
+        }}
       />
       
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div 
           ref={el => floatingElementsRef.current[0] = el}
           className="absolute top-20 left-10 w-72 h-72 bg-yellow-400/20 rounded-full blur-3xl floating-element"
+          style={{ willChange: 'transform' }}
         ></div>
         <div 
           ref={el => floatingElementsRef.current[1] = el}
           className="absolute bottom-20 right-10 w-96 h-96 bg-blue-950/10 rounded-full blur-3xl floating-element"
+          style={{ willChange: 'transform' }}
         ></div>
         <div 
           ref={el => floatingElementsRef.current[2] = el}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-green-700/5 rounded-full blur-3xl floating-element"
+          style={{ willChange: 'transform' }}
         ></div>
         <div 
           ref={el => floatingElementsRef.current[3] = el}
           className="absolute top-1/4 right-1/4 w-48 h-48 bg-purple-500/5 rounded-full blur-2xl floating-element"
+          style={{ willChange: 'transform' }}
         ></div>
         <div 
           ref={el => floatingElementsRef.current[4] = el}
           className="absolute bottom-1/3 left-1/4 w-56 h-56 bg-cyan-500/5 rounded-full blur-2xl floating-element"
+          style={{ willChange: 'transform' }}
         ></div>
 
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(20,29,56,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(20,29,56,0.02)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]"></div>
+        <div 
+          className="absolute inset-0 bg-[linear-gradient(rgba(20,29,56,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(20,29,56,0.02)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]"
+          style={{ willChange: 'transform' }}
+        ></div>
         
-        <div className="pulse-dot absolute top-40 right-40 w-4 h-4 bg-yellow-400/30 rounded-full"></div>
-        <div className="pulse-dot absolute bottom-40 left-40 w-3 h-3 bg-green-700/30 rounded-full"></div>
-        <div className="pulse-dot absolute top-60 left-60 w-2 h-2 bg-blue-950/20 rounded-full"></div>
+        <div className="pulse-dot absolute top-40 right-40 w-4 h-4 bg-yellow-400/30 rounded-full" style={{ willChange: 'transform, opacity' }}></div>
+        <div className="pulse-dot absolute bottom-40 left-40 w-3 h-3 bg-green-700/30 rounded-full" style={{ willChange: 'transform, opacity' }}></div>
+        <div className="pulse-dot absolute top-60 left-60 w-2 h-2 bg-blue-950/20 rounded-full" style={{ willChange: 'transform, opacity' }}></div>
       </div>
 
       <div className="grid max-w-7xl w-full px-6 md:px-8 py-7 lg:grid-cols-2 gap-16 items-center z-10">
         <div className="space-y-6 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-full bg-yellow-400/15 px-4 py-2 border border-yellow-400/20">
-            <span className="w-2 h-2 bg-green-700 rounded-full pulse-dot"></span>
+            <span className="w-2 h-2 bg-green-700 rounded-full pulse-dot" style={{ willChange: 'transform, opacity' }}></span>
             <span className="text-blue-950 text-sm font-semibold">
               AI-Powered Financial Intelligence
             </span>
@@ -290,7 +345,7 @@ export default function Hero() {
         </div>
 
         <div className="flex justify-center lg:justify-end relative">
-          <div ref={imageRef} className="relative w-full max-w-lg">
+          <div ref={imageRef} className="relative w-full max-w-lg" style={{ willChange: 'transform' }}>
             <div className="relative rounded-3xl bg-white/90 backdrop-blur-sm border border-white/60 shadow-2xl p-6 transition-transform duration-500 hover:-translate-y-1">
               <div className="absolute -top-4 -right-4 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center shadow-lg">
                 <FiArrowRight className="text-blue-950 text-sm" />
@@ -323,8 +378,8 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-green-700/10 rounded-2xl blur-sm border border-green-700/5 floating-element"></div>
-            <div className="absolute -top-8 -right-8 w-32 h-32 bg-yellow-400/10 rounded-3xl blur-sm border border-yellow-400/5 floating-element"></div>
+            <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-green-700/10 rounded-2xl blur-sm border border-green-700/5 floating-element" style={{ willChange: 'transform' }}></div>
+            <div className="absolute -top-8 -right-8 w-32 h-32 bg-yellow-400/10 rounded-3xl blur-sm border border-yellow-400/5 floating-element" style={{ willChange: 'transform' }}></div>
 
             <div className="absolute -bottom-16 right-5 rounded-2xl py-3 px-2 shadow-lg border border-white/60">
               <div className="flex flex-wrap justify-center lg:justify-start gap-2">

@@ -64,7 +64,7 @@ const interests = ["Finance", "Sales", "HR"];
 
     try {
       const response = await fetch(
-        "https://LedgerAIapi.mavenerp.in/api/v1/blogs/book-demo",
+        "https://fpnainsightsapi.mavenerp.in/api/v1/blogs/book-demo",
         {
           method: "POST",
           headers: {

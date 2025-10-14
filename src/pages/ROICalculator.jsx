@@ -123,7 +123,7 @@ const ROICalculator = () => {
 
       console.log("Sending to API:", apiInputs);
 
-      const response = await fetch('https://LedgerAIapi.mavenerp.in/api/v1/company/user/auth/calculator_of_roi/', {
+      const response = await fetch('https://fpnainsightsapi.mavenerp.in/api/v1/company/user/auth/calculator_of_roi/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

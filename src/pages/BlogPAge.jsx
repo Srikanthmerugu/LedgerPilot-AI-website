@@ -6,7 +6,7 @@ import { Helmet } from "react-helmet-async";
 
 // Image URL helper function
 const getImageUrl = (path) => {
-  const BASE_URL = "https://LedgerAIapi.mavenerp.in";
+  const BASE_URL = "https://fpnainsightsapi.mavenerp.in";
   if (!path) return "/default-blog.png";
   if (path.startsWith("http")) return path;
   return `${BASE_URL}/${path.replace(/^\/+/, "")}`;
@@ -133,7 +133,7 @@ const Blog = () => {
     const fetchBlogs = async () => {
       try {
         setLoading(true);
-        const response = await fetch('https://LedgerAIapi.mavenerp.in/api/v1/blogs/published/');
+        const response = await fetch('https://fpnainsightsapi.mavenerp.in/api/v1/blogs/published/');
         if (!response.ok) {
           throw new Error('Failed to fetch blog data');
         }

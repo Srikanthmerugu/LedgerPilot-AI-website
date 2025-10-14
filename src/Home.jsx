@@ -27,6 +27,7 @@ import LatestBlogs from "./components/Blog.jsx";
 import BlogList from "./components/Blog.jsx";
 import SplineClonerCubes from "./ui/SplineClonerCubes.jsx";
 import Carousel from "./components/Carousel.jsx";
+import BlueprintDemo from "./pages/BlueprintDemo.jsx";
 
 export default function Home() {
   const [openModal, setOpenModal] = React.useState(false);
@@ -54,8 +55,10 @@ export default function Home() {
         <Carousel />
         {/* <Dashboard /> */}
         {/* <LogosStrip /> */}
-        <ERPDashboard />
+        {/* <ERPDashboard /> */}
         <WhatSetsApartCarousel />
+                      <BlueprintDemo />
+
                 <Features />
                 {/* <Features3 /> */}
 
@@ -75,7 +78,7 @@ export default function Home() {
         <BlogList />
          <FAQ />
         <CTASection />
-                <SplineClonerCubes />
+                {/* <SplineClonerCubes /> */}
 
          {/* <ChatWidget /> */}
       </main>

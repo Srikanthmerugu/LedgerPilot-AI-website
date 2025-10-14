@@ -64,41 +64,81 @@ const faqs = [
 function FAQItem({ q, a, index, isOpen, onClick }) {
   return (
     <motion.div 
-      className="border border-sky-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow duration-300 mb-1"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      whileHover={{ y: -2 }}
+      className="border border-yellow-400/30 rounded-2xl overflow-hidden bg-blue-950/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 mb-4"
+      initial={{ opacity: 0, y: 30, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ 
+        duration: 0.5, 
+        delay: index * 0.1,
+        type: "spring",
+        stiffness: 100
+      }}
+      whileHover={{ 
+        y: -4,
+        scale: 1.02,
+        borderColor: "rgba(250, 204, 21, 0.5)",
+        transition: { duration: 0.2 }
+      }}
+      whileTap={{ scale: 0.98 }}
     >
-      <button 
-        className="w-full flex items-center justify-between p-4 text-left bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 transition-all duration-300"
+      <motion.button 
+        className="w-full flex items-center justify-between p-6 text-left bg-gradient-to-r from-blue-900/80 to-blue-950/80 hover:from-blue-800/80 hover:to-blue-900/80 transition-all duration-300 relative overflow-hidden"
         onClick={onClick}
         aria-expanded={isOpen}
+        whileHover={{ 
+          background: "linear-gradient(135deg, rgba(30, 58, 138, 0.8), rgba(23, 37, 84, 0.8))"
+        }}
       >
-        <span className="font-medium text-sky-900 text-base pr-4">{q}</span>
+        {/* Animated background on hover */}
         <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
+          className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 to-yellow-500/10"
+          initial={{ opacity: 0 }}
+          whileHover={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="flex-shrink-0 p-1 bg-sky-100 rounded-full text-sky-600"
+        />
+        
+        <span className="font-semibold text-white text-lg pr-6 relative z-10">{q}</span>
+        <motion.div
+          animate={{ 
+            rotate: isOpen ? 180 : 0,
+            scale: isOpen ? 1.1 : 1
+          }}
+          transition={{ 
+            duration: 0.4,
+            type: "spring",
+            stiffness: 200
+          }}
+          className="flex-shrink-0 p-2 bg-yellow-400 rounded-full text-blue-950 relative z-10"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
         >
-          <FiChevronDown className="text-lg" />
+          <FiChevronDown className="text-xl font-bold" />
         </motion.div>
-      </button>
+      </motion.button>
       
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
+            initial={{ 
+              height: 0,
+              opacity: 0
+            }}
             animate={{ 
-              height: "auto", 
+              height: "auto",
               opacity: 1,
               transition: {
-                height: { duration: 0.3 },
-                opacity: { duration: 0.2, delay: 0.1 }
+                height: { 
+                  duration: 0.4,
+                  ease: "easeOut"
+                },
+                opacity: { 
+                  duration: 0.3,
+                  delay: 0.1 
+                }
               }
             }}
             exit={{ 
-              height: 0, 
+              height: 0,
               opacity: 0,
               transition: {
                 height: { duration: 0.3 },
@@ -107,9 +147,14 @@ function FAQItem({ q, a, index, isOpen, onClick }) {
             }}
             className="overflow-hidden"
           >
-            <div className="p-4 text-sky-700 bg-white border-t border-sky-100">
-              <p className="leading-relaxed text-sm">{a}</p>
-            </div>
+            <motion.div 
+              className="p-6 text-yellow-100 bg-blue-900/30 border-t border-yellow-400/20 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              <p className="leading-relaxed text-lg font-light">{a}</p>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -130,38 +175,123 @@ export default function FAQ() {
   const secondColumn = faqs.slice(midPoint);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 bg-gradient-to-b from-sky-50 to-white">
+    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 -z-10">
+        {/* Floating particles */}
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-yellow-400 rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0.3, 1, 0.3],
+              scale: [0.8, 1.2, 0.8],
+            }}
+            transition={{
+              duration: 4 + Math.random() * 3,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+        
+        {/* Gradient Orbs */}
+        <motion.div
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute -top-32 -left-32 w-64 h-64 bg-gradient-to-r from-yellow-400/20 to-yellow-500/20 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.2, 0.1, 0.2],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 3
+          }}
+          className="absolute -bottom-32 -right-32 w-80 h-80 bg-gradient-to-r from-blue-900/30 to-blue-950/30 rounded-full blur-3xl"
+        />
+      </div>
+
       <motion.div 
-        className="text-center mb-10"
-        initial={{ opacity: 0, y: 20 }}
+        className="text-center mb-16"
+        initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ 
+          duration: 0.8,
+          ease: "easeOut"
+        }}
       >
         <motion.div
-          className="inline-flex items-center justify-center w-14 h-14 bg-sky-100 rounded-full mb-1"
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2 }}
+          className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl mb-6 shadow-2xl"
+          initial={{ scale: 0, rotate: -180 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ 
+            delay: 0.3, 
+            duration: 0.8,
+            type: "spring",
+            stiffness: 100
+          }}
+          whileHover={{ 
+            scale: 1.1,
+            rotate: 5,
+            transition: { duration: 0.3 }
+          }}
         >
-          <FiHelpCircle className="text-2xl text-sky-600" />
+          <FiHelpCircle className="text-3xl text-blue-950 font-bold" />
         </motion.div>
-        <h2 className="text-3xl font-bold text-sky-900 mb-3">
-          Frequently Asked Questions
-        </h2>
-        <p className="text-sky-600 text-base max-w-2xl mx-auto">
-          Everything you need to know about our platform and solutions.
-        </p>
+        
+        <motion.h2 
+          className="text-5xl md:text-6xl font-black mb-6"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+        >
+          <span className="text-blue-950">Frequently </span>
+          <span className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 bg-clip-text text-transparent">
+            Asked
+          </span>
+          <span className="text-blue-950"> Questions</span>
+        </motion.h2>
+        
+        <motion.p 
+          className="text-blue-950 text-xl max-w-3xl mx-auto leading-relaxed"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+        >
+          Everything you need to know about our AI-powered financial platform and solutions.
+        </motion.p>
       </motion.div>
 
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="flex flex-col lg:flex-row gap-8">
         {/* Left Column */}
         <motion.div 
           className="w-full lg:w-1/2"
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ 
+            duration: 0.8, 
+            delay: 0.9,
+            ease: "easeOut"
+          }}
         >
-          <div className="grid gap-1">
+          <div className="space-y-4">
             {firstColumn.map((faq, index) => (
               <FAQItem 
                 key={index} 
@@ -178,11 +308,15 @@ export default function FAQ() {
         {/* Right Column */}
         <motion.div 
           className="w-full lg:w-1/2"
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
+          transition={{ 
+            duration: 0.8, 
+            delay: 1.1,
+            ease: "easeOut"
+          }}
         >
-          <div className="grid gap-1">
+          <div className="space-y-4">
             {secondColumn.map((faq, index) => (
               <FAQItem 
                 key={index + midPoint} 
@@ -197,26 +331,7 @@ export default function FAQ() {
         </motion.div>
       </div>
 
-      {/* CTA Section */}
-      {/* <motion.div 
-        className="text-center mt-10 p-6 bg-white rounded-xl border border-sky-200 shadow-sm max-w-2xl mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-      >
-        <div className="w-14 h-14 bg-gradient-to-r from-sky-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-          <FiMessageSquare className="text-2xl text-white" />
-        </div>
-        <h3 className="text-xl font-semibold text-sky-900 mb-2">
-          Still have questions?
-        </h3>
-        <p className="text-sky-600 mb-4 text-sm">
-          Our support team is ready to answer any questions you might have about our platform.
-        </p>
-        <button className="bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-medium py-2.5 px-6 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
-          Contact Support
-        </button>
-      </motion.div> */}
+     
     </section>
   );
 }

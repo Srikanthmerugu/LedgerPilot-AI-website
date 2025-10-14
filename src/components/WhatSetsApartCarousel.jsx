@@ -1,11 +1,20 @@
 import React from "react";
 import img from "../assets/Dashboard-images/seting-animations.gif"
+import img2 from "../assets/Dashboard-images/robo-mans.gif"
 
 export default function FeaturesSemiCircle() {
   return (
-    <section className="relative flex px-15  bg-blue-950 py-24">
+    <div className=" relative bg-white"> 
+    <h2 className="text-4xl font-bold text-blue-950 text-center pt-5 font-sans">
+        What Sets Us Apart
+      </h2>
+      <p className="text-blue-950 text-center mb-8 max-w-xl mx-auto font-sans text-xl">
+        Discover the unique advantages that make FPnAInsights the preferred choice for financial professionals
+      </p>
+         <section className="relative flex px-15  bg-white py-24">
+          
       {/* Center Gear Icon */}
-      <div className="relative z-10">
+      <div className="relative z-10 ">
         <img
          src={img}
           alt="Gear"
@@ -18,7 +27,7 @@ export default function FeaturesSemiCircle() {
         {/* Card 1 */}
         <div
           className="absolute p-2 rounded-3xl bg-blue-100 text-blue-600 shadow-lg z-10"
-          style={{ top: "10%", right: "20%", transform: "translate(-50%, -50%)" }}
+          style={{ top: "20%", right: "24%", transform: "translate(-50%, -50%)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/80 text-2xl shadow-md">🧩</div>
@@ -30,8 +39,8 @@ export default function FeaturesSemiCircle() {
 
         {/* Card 2 */}
         <div
-          className="absolute  p-2 rounded-3xl bg-purple-100 text-purple-600 shadow-lg"
-          style={{ top: "25%", right: "15%", transform: "translate(-50%, -50%)" }}
+          className="absolute  p-2 rounded-3xl bg-purple-100 text-purple-600 shadow-lg z-10"
+          style={{ top: "33%", right: "22%", transform: "translate(-50%, -50%)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/80 text-2xl shadow-md">🤖</div>
@@ -43,8 +52,8 @@ export default function FeaturesSemiCircle() {
 
         {/* Card 3 */}
         <div
-          className="absolute  p-2 rounded-3xl bg-pink-100 text-pink-600 shadow-lg"
-          style={{ top: "35%", right: "10%", transform: "translate(-50%, -50%)" }}
+          className="absolute  p-2 rounded-3xl bg-pink-100 text-pink-600 shadow-lg z-10"
+          style={{ top: "50%", right: "20%", transform: "translate(-50%, -50%)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/80 text-2xl shadow-md">💬</div>
@@ -56,8 +65,8 @@ export default function FeaturesSemiCircle() {
 
         {/* Card 4 */}
         <div
-          className="absolute  p-2 rounded-3xl bg-amber-100 text-amber-600 shadow-lg"
-          style={{ top: "55%", right: "40%", transform: "translate(50%, -50%)" }}
+          className="absolute  p-2 rounded-3xl bg-amber-100 text-amber-600 shadow-lg z-10"
+          style={{ bottom: "25%", right: "45%", transform: "translate(50%, -50%)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/80 text-2xl shadow-md">👥</div>
@@ -69,8 +78,8 @@ export default function FeaturesSemiCircle() {
 
         {/* Card 5 */}
         <div
-          className="absolute  p-2 rounded-3xl bg-red-100 text-red-600 shadow-lg"
-          style={{ top: "65%", right: "45%", transform: "translate(50%, -50%)" }}
+          className="absolute  p-2 rounded-3xl bg-red-100 text-red-600 shadow-lg z-10"
+          style={{ bottom: "12%", left: "24%", transform: "translate(50%, -50%)" }}
         >
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 flex items-center justify-center rounded-full bg-white/80 text-2xl shadow-md">📊</div>
@@ -79,7 +88,10 @@ export default function FeaturesSemiCircle() {
             </div>
           </div>
         </div>
+
+        <img src={img2} className="absolute right-0 w-100 flex items-center justify-center top-40 shadow-b-2xl shadow-blue-500 rounded-b-4xl" />
       </div>
-    </section>
+    </section></div>
+
   );
 }

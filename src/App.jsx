@@ -19,6 +19,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import CookieConsent from './pages/CookieConsent';
 import TermsAndConditions from './pages/TermsAndConditions';
 import SingleBlog from './pages/SingleBlog';
+import Cursor from './Cursor';
+import VossvioLanding from './pages/VossvioLanding';
 
 
 const App = () => {
@@ -29,15 +31,17 @@ const App = () => {
 
   return (
     <HelmetProvider>
+      {/* <VossvioLanding /> */}
     <Router>
       <div className="min-h-screen md:mt-15 mt-0  bg-sky-50">
+        <Cursor />
         <CookieConsent />
         <ScrollToTop />
         {/* <ChatWidget /> */}
         <Navbar onQuote={handleGetQuote} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<AboutPage />} />
+          {/* <Route path="/about" element={<AboutPage />} />
           <Route path="/Contact" element={<ContactPage />} />
           <Route path="/finance" element={<FinancePage />} />
           <Route path="/hr" element={<HRPage />} />
@@ -47,7 +51,7 @@ const App = () => {
           <Route path="/business-executives" element={<BusinessExecutivesDashboard />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/pricings" element={<PricingPage />} />
-          <Route path="/terms&conditions" element={<TermsAndConditions />} />
+          <Route path="/terms&conditions" element={<TermsAndConditions />} /> */}
 <Route path="/blog/:id" element={<SingleBlog />} />
           
         </Routes>

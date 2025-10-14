@@ -4,8 +4,52 @@
 
 
 
+
 /* in your index.css */
 /* .text-brand { color: #141d38; }
 .bg-brand { background-color: #e9edfc; }
 .bg-primary { background-color: #fcda31; }
 .text-accent { color: #04952f; } */
+/* Add this to your global CSS file */
+html {
+  scroll-behavior: smooth;
+}
+
+.smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+}
+
+/* Optimize scrolling performance */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(99, 102, 241, 0.3);
+  border-radius: 3px;
+}
+
+/* Force GPU acceleration for smooth animations */
+.floating-element {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Improve scrolling performance */
+@media (prefers-reduced-motion: no-preference) {
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}

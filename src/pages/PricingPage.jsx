@@ -47,7 +47,7 @@ const PricingPage = () => {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const response = await fetch('https://LedgerAIapi.mavenerp.in/api/v1/company/user/auth/package-plans/');
+        const response = await fetch('https://fpnainsightsapi.mavenerp.in/api/v1/company/user/auth/package-plans/');
         if (!response.ok) {
           throw new Error('Failed to fetch plans');
         }
@@ -330,7 +330,7 @@ const handleSubmit = async (e) => {
   e.preventDefault();
 
   try {
-    const response = await fetch("https://LedgerAIapi.mavenerp.in/api/v1/blogs/send-inquiry", {
+    const response = await fetch("https://fpnainsightsapi.mavenerp.in/api/v1/blogs/send-inquiry", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
